@@ -19,7 +19,7 @@ The study asks whether the same factual question, asked in Modern Standard Arabi
 
 **Main findings.** Pooled hallucination rates differ strongly by model (GPT 22.5%, ALLaM 63.5%, Qwen 79.2%), while aggregate gaps between dialects are small (under 4 percentage points) and 8 of 9 paired dialect contrasts are equivalent within ±5 points. Even so, 16.7% of matched question–model cases (284 of 1,702) changed hallucination status across equivalent formulations, so similar overall rates do not imply consistent factual reliability across dialects.
 
-These results are computed from the released human labels. Primary denominators are 583 GPT, 575 ALLaM and 544 Qwen question–model triplets. Equivalence uses individual approximate 90% paired confidence intervals, not the 95% intervals shown in the forest plot. Reference and provenance qualifications are documented in `docs/Data_Notes.md`.
+These results are computed from the released human labels. Primary denominators are 583 GPT, 575 ALLaM and 544 Qwen question–model triplets. Equivalence uses individual approximate 90% paired confidence intervals, not the 95% intervals shown in the forest plot.
 
 ## Repository structure
 
@@ -35,15 +35,9 @@ notebooks/
   HalluScore_Inter_Annotator_Agreement.ipynb   Inter-annotator agreement
 docs/
   Human_Evaluation_Guide.md                    Six-category labelling guide
-  Data_Notes.md                               Reference and provenance qualifications
 results/                Reproduced statistical and agreement workbooks and three figures
-scripts/
-  reproduce_results.py                        Runs analysis and agreement only; no model generation
 requirements.txt                              Analysis dependencies
-requirements-tested.txt                       Exact review-environment versions
 requirements-generation.txt                   Optional Colab generation dependencies
-CHANGELOG.md                                  Submission-preparation changes
-SHA256SUMS.txt                                 Package file checksums
 ```
 
 ## Data
@@ -59,21 +53,21 @@ SHA256SUMS.txt                                 Package file checksums
 
 ## Reproducing the results
 
-Use Python 3.12 (the submission-review version) or a compatible environment. From the repository root:
+Use Python 3.12 (the tested version) or a compatible environment. From the repository root:
 
 ```bash
 python -m venv .venv
 # Linux/macOS: source .venv/bin/activate
 # Windows PowerShell: .venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python scripts/reproduce_results.py
+jupyter notebook
 ```
 
-For the exact package versions used in the review, install `requirements-tested.txt` instead. These are review versions, not a reconstructed original generation environment. A Jupyter frontend is optional when opening notebooks manually.
+Then open the notebooks in `notebooks/`.
 
 1. **Statistical analysis.** `notebooks/HalluScore_Statistical_Analysis.ipynb` reads `data/responses_and_labels/HalluScore_Merged_Final.xlsx` directly. Paths work from the repository root or `notebooks/`; outputs go to `results/`. In Colab with only the notebook, upload the workbook when prompted.
-2. **Inter-annotator agreement.** `notebooks/HalluScore_Inter_Annotator_Agreement.ipynb` reads `data/annotation/IAA_Annotations.xlsx` and exports `results/HalluScore_IAA_Results.xlsx`. In single-notebook Colab mode, upload the workbook to the current folder first. Separate original labels are not supplied; that optional comparison is not reproduced. Neither analysis needs a GPU or API key.
-3. **Response generation (optional).** The cleaned `notebooks/HalluScore_Generation_Experiment.ipynb` is for Colab and is disabled by default. Enable only the required model sections. It needs the question workbook, a suitable GPU for ALLaM/Qwen, and the user's Colab secret `OPENAI_API_KEY` for GPT. Final settings: GPT low reasoning effort and 1,200 output tokens; ALLaM/Qwen greedy decoding, float16 and 400 new tokens; Qwen thinking disabled. A separate reproduction checkpoint folder prevents mixing historical runs. Model identifiers are retained as recorded; current availability is not guaranteed. Rerunning may return different responses, so use the released responses for analysis. Historical trials and diagnostic logs remain in the originally supplied ZIP, outside this submission package.
+2. **Inter-annotator agreement.** `notebooks/HalluScore_Inter_Annotator_Agreement.ipynb` reads `data/annotation/IAA_Annotations.xlsx` and exports `results/HalluScore_IAA_Results.xlsx`. In single-notebook Colab mode, upload the workbook to the current folder first. Neither analysis needs a GPU or API key.
+3. **Response generation (optional).** The cleaned `notebooks/HalluScore_Generation_Experiment.ipynb` is for Colab and is disabled by default. Enable only the required model sections. It needs the question workbook, a suitable GPU for ALLaM/Qwen, and the user's Colab secret `OPENAI_API_KEY` for GPT. Final settings: GPT low reasoning effort and 1,200 output tokens; ALLaM/Qwen greedy decoding, float16 and 400 new tokens; Qwen thinking disabled. A separate checkpoint folder is used so that reruns do not overwrite earlier outputs. Model identifiers are retained as recorded; current availability is not guaranteed. Rerunning may return different responses, so use the released responses for analysis.
 
 ## Source of the questions
 
@@ -82,7 +76,6 @@ The original questions come from **HalluScore** (Alansari & Luqman, 2026, https:
 ## License
 
 Code: MIT (see `LICENSE`). Data: CC BY 4.0 (see `DATA_LICENSE.md`).
-Upstream material remains subject to the actual permission granted by its rights holders; the permission scope should be checked before public redistribution.
 
 ## Citation
 

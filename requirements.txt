@@ -1,5 +1,4 @@
 # Released-data statistical analysis and inter-annotator agreement only.
-# For the exact review environment use requirements-tested.txt.
 numpy>=2.0,<3
 pandas>=2.2,<4
 scipy>=1.13,<2
