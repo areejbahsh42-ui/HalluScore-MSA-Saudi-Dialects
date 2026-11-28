@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it as below, and also cite HalluScore (Alansari & Luqman, 2026), the source of the original questions."
+title: "Evaluating Factual Reliability and Hallucination in LLMs Across MSA and Saudi Arabic Dialects"
+type: dataset
+authors:
+  - family-names: "Bahshwan"
+    given-names: "Areej"
+  - family-names: "Alqahtani"
+    given-names: "Alshikah"
+  - family-names: "Almubki"
+    given-names: "Shahad"
+  - family-names: "Alzoman"
+    given-names: "Shahad"
+version: "1.0.0"
+date-released: "2026-11-26"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Parallel Modern Standard Arabic, Najdi and Hijazi versions of 589 HalluScore questions, 5,301 human-labelled responses from GPT, ALLaM and Qwen, and the code used to generate and analyse them."
+keywords:
+  - Arabic NLP
+  - hallucination
+  - Saudi dialects
+  - large language models
+  - factual reliability

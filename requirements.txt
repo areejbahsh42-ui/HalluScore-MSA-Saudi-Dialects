@@ -1,0 +1,12 @@
+# Released-data statistical analysis and inter-annotator agreement only.
+# For the exact review environment use requirements-tested.txt.
+numpy>=2.0,<3
+pandas>=2.2,<4
+scipy>=1.13,<2
+statsmodels>=0.14,<1
+matplotlib>=3.8,<4
+openpyxl>=3.1,<4
+scikit-learn>=1.5,<2
+nbformat>=5.10,<6
+nbclient>=0.10,<1
+ipykernel>=6.29,<8

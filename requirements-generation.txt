@@ -1,0 +1,10 @@
+# Optional Colab response generation; not needed to reproduce released-data results.
+# Versions of the original generation environment were not supplied.
+# Use a GPU-enabled Colab runtime with a CUDA-compatible PyTorch installation.
+pandas
+openpyxl
+transformers
+accelerate
+sentencepiece
+openai
+torch
